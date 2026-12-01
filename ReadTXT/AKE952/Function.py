@@ -16,4 +16,13 @@ def GetAKE(Path):  # 返回AKE字符串列表
     from ReadTXT.Function import ReadTXT
     AKE = ReadTXT(Path)  # 返回AKE952文件文本
     AKE = AKE.split()  # 分割字符串
-    return [item for item in AKE if item.isdigit() and len(item) == 5]  # 返回数字项列表
+    AKELst = []  # 行李箱列表
+    for item in AKE:  # 遍历字符串
+        if item.isdigit():  # 是数字
+            Len = len(item)  # 数字长度
+            if Len == 5:  # 长度为5
+                AKELst.append(item)  # 添加到行李箱列表
+            elif Len == 4:  # 长度为4
+                AKELst.append('0' + item) # 补0 添加到行李箱列表
+    return AKELst  # 返回行李箱列表
+    # return [item for item in AKE if item.isdigit() and len(item) == 5]  # 返回数字项列表
